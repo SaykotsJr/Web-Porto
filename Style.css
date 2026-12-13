@@ -1,13 +1,32 @@
+/* =========================================================
+   1. VARIABLES & RESET
+========================================================= */
 
-/* =========================
-   GENERAL SETTINGS
-========================= */
+:root {
+    --primary: #101d35;
+    --secondary: #e63946;
+    --secondary-dark: #c92434;
+    --white: #ffffff;
+    --gray: #64748b;
+    --light: #f1f5f9;
+    --border: #e2e8f0;
+    --text-soft: #cbd5e1;
+
+    --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 15px 35px rgba(0, 0, 0, 0.12);
+    --radius: 15px;
+}
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px; /* supaya anchor (#karya, #podcast) tidak tertutup navbar */
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -15,23 +34,26 @@ body {
     background-color: #f8fafc;
     color: #172033;
     line-height: 1.7;
+    overflow-x: hidden;
 }
 
-:root {
-    --primary: #101d35;
-    --secondary: #e63946;
-    --white: #ffffff;
-    --gray: #64748b;
-    --light: #f1f5f9;
+img,
+iframe {
+    max-width: 100%;
+}
+
+img {
+    display: block;
+    height: auto;
 }
 
 a {
     text-decoration: none;
 }
 
-/* =========================
-   NAVBAR
-========================= */
+/* =========================================================
+   2. NAVBAR
+========================================================= */
 
 header {
     background: var(--primary);
@@ -44,16 +66,17 @@ header {
     max-width: 1150px;
     margin: auto;
     padding: 20px 30px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
 }
 
 .logo {
     font-size: 23px;
     font-weight: 800;
-    color: white;
+    color: var(--white);
+    line-height: 1.3;
 }
 
 .logo span,
@@ -63,40 +86,39 @@ footer h2 span {
 
 .nav-links {
     display: flex;
-    gap: 30px;
+    flex-wrap: wrap;
+    gap: 10px 30px;
     list-style: none;
 }
 
 .nav-links a {
-    color: white;
+    color: var(--white);
     font-size: 14px;
-    transition: 0.3s;
+    transition: color 0.3s;
 }
 
 .nav-links a:hover {
     color: #ff6670;
 }
 
-/* =========================
-   HERO SECTION
-========================= */
+/* =========================================================
+   3. BUTTONS & SHARED ELEMENTS
+========================================================= */
 
-.hero {
-    min-height: 530px;
-    background:
-        linear-gradient(
-            120deg,
-            rgba(16,29,53,0.97),
-            rgba(16,29,53,0.82)
-        );
-
-    display: flex;
-    align-items: center;
-    padding: 80px 10%;
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: var(--secondary);
+    color: var(--white);
+    border-radius: 6px;
+    font-weight: 600;
+    text-align: center;
+    transition: 0.3s;
 }
 
-.hero-content {
-    max-width: 750px;
+.btn:hover {
+    background: var(--secondary-dark);
+    transform: translateY(-3px);
 }
 
 .subtitle,
@@ -107,9 +129,72 @@ footer h2 span {
     letter-spacing: 3px;
 }
 
+.tag {
+    display: inline-block;
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--secondary);
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* =========================================================
+   4. SECTIONS
+========================================================= */
+
+.section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 90px 30px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 5vw, 36px);
+    line-height: 1.25;
+    color: var(--primary);
+    margin: 10px 0;
+}
+
+.section-heading h2 span {
+    color: var(--secondary);
+}
+
+.section-heading p {
+    color: var(--gray);
+}
+
+/* =========================================================
+   5. HERO (HOME)
+========================================================= */
+
+.hero {
+    min-height: 530px;
+    background: linear-gradient(120deg, rgba(16, 29, 53, 0.97), rgba(16, 29, 53, 0.82));
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
 .hero h1 {
-    color: white;
-    font-size: 65px;
+    color: var(--white);
+    font-size: clamp(36px, 8vw, 65px);
     line-height: 1.2;
     margin: 20px 0;
 }
@@ -125,76 +210,32 @@ footer h2 span {
     margin-bottom: 30px;
 }
 
-.btn {
-    display: inline-block;
-    padding: 13px 28px;
-    background: var(--secondary);
-    color: white;
-    border-radius: 6px;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: #c92434;
-    transform: translateY(-3px);
-}
-
-/* =========================
-   GENERAL SECTION
-========================= */
-
-.section {
-    max-width: 1150px;
-    margin: auto;
-    padding: 90px 30px;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.section-heading h2 {
-    font-size: 36px;
-    color: var(--primary);
-    margin: 10px 0;
-}
-
-.section-heading h2 span {
-    color: var(--secondary);
-}
-
-.section-heading p {
-    color: var(--gray);
-}
-
-/* =========================
-   PODCAST
-========================= */
+/* =========================================================
+   6. PODCAST / VIDEO
+========================================================= */
 
 .podcast-card {
-    background: white;
-    border-radius: 15px;
+    background: var(--white);
+    border-radius: var(--radius);
     overflow: hidden;
-
     display: grid;
     grid-template-columns: 1.3fr 1fr;
-
-    box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.07);
 }
 
 .video-container {
     position: relative;
     width: 100%;
     min-height: 320px;
+    background: #000;
 }
 
 .video-container iframe {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    min-height: 320px;
-    border: none;
+    border: 0;
 }
 
 .podcast-info {
@@ -202,19 +243,10 @@ footer h2 span {
     align-self: center;
 }
 
-.tag {
-    display: inline-block;
-    background: #fee2e2;
-    color: #dc2626;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-}
-
 .podcast-info h3,
 .infographic-content h3 {
     font-size: 25px;
+    line-height: 1.3;
     margin: 15px 0;
     color: var(--primary);
 }
@@ -225,16 +257,9 @@ footer h2 span {
     margin-bottom: 15px;
 }
 
-.text-link {
-    display: inline-block;
-    color: var(--secondary);
-    font-weight: 700;
-    margin-top: 10px;
-}
-
-/* =========================
-   INFOGRAPHICS
-========================= */
+/* =========================================================
+   7. INFOGRAPHICS
+========================================================= */
 
 .infografis-section {
     max-width: 100%;
@@ -244,16 +269,14 @@ footer h2 span {
 }
 
 .infographic-card {
-    background: white;
-    border-radius: 15px;
+    background: var(--white);
+    border-radius: var(--radius);
     padding: 25px;
-
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
     gap: 40px;
     align-items: center;
-
-    box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
 }
 
 .infographic-image img {
@@ -277,16 +300,16 @@ footer h2 span {
 
 .highlight h4 {
     color: var(--secondary);
-    font-size: 38px;
+    font-size: clamp(28px, 6vw, 38px);
 }
 
 .highlight p {
     margin: 0;
 }
 
-/* =========================
-   DOCUMENTATION
-========================= */
+/* =========================================================
+   8. DOCUMENTATION
+========================================================= */
 
 .document-grid {
     display: grid;
@@ -295,17 +318,16 @@ footer h2 span {
 }
 
 .document-card {
-    background: white;
+    background: var(--white);
     padding: 40px;
-    border-radius: 15px;
-
-    box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
     transition: 0.3s;
 }
 
 .document-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    box-shadow: var(--shadow-md);
 }
 
 .document-icon {
@@ -317,10 +339,9 @@ footer h2 span {
 }
 
 .document-icon img {
-    width: 500px;
+    width: 100%;
+    max-width: 500px;
     height: auto;
-    display: block;
-
 }
 
 .document-card h3 {
@@ -338,7 +359,7 @@ footer h2 span {
     display: inline-block;
     padding: 11px 20px;
     background: var(--primary);
-    color: white;
+    color: var(--white);
     border-radius: 5px;
     transition: 0.3s;
 }
@@ -347,120 +368,14 @@ footer h2 span {
     background: var(--secondary);
 }
 
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-    background: var(--primary);
-    color: white;
-    text-align: center;
-    padding: 55px 20px;
-}
-
-footer h2 {
-    font-size: 27px;
-    margin-bottom: 15px;
-}
-
-footer p {
-    color: #cbd5e1;
-    font-size: 14px;
-}
-
-.footer-line {
-    width: 70%;
-    max-width: 500px;
-    height: 1px;
-    background: #475569;
-    margin: 25px auto;
-}
-
-.copyright {
-    font-size: 12px;
-}
-
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
-
-@media (max-width: 768px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .nav-links {
-        gap: 15px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .hero {
-        min-height: 450px;
-        padding: 60px 25px;
-    }
-
-    .hero h1 {
-        font-size: 43px;
-    }
-
-    .section {
-        padding: 65px 20px;
-    }
-
-    .section-heading h2 {
-        font-size: 29px;
-    }
-
-    .podcast-card,
-    .infographic-card {
-        grid-template-columns: 1fr;
-    }
-
-    .podcast-info {
-        padding: 25px;
-    }
-
-    .video-container,
-    .video-container iframe {
-        min-height: 250px;
-    }
-
-    .document-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .infographic-content {
-        padding: 10px;
-    }
-}
-
-@media (max-width: 400px) {
-
-    .nav-links {
-        gap: 10px;
-    }
-
-    .nav-links a {
-        font-size: 12px;
-    }
-
-    .hero h1 {
-        font-size: 36px;
-    }
-}
-
-
-/* =================================
-   MAIN PROFILE PAGE
-================================= */
+/* =========================================================
+   9. MAIN PROFILE PAGE
+========================================================= */
 
 .profile-hero {
     background: var(--primary);
     padding: 100px 8%;
-    color: white;
+    color: var(--white);
 }
 
 .profile-container {
@@ -476,9 +391,22 @@ footer p {
     text-align: center;
 }
 
+/* foto profil (img) */
+.profile-avatar img {
+    width: 280px;
+    height: 280px;
+    max-width: 100%;
+    margin: auto;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 7px solid #ffffff30;
+}
+
+/* avatar inisial (jika tidak memakai foto) */
 .avatar-circle {
     width: 280px;
     height: 280px;
+    max-width: 100%;
     border-radius: 50%;
     background: linear-gradient(135deg, #e63946, #101d35);
     border: 7px solid #ffffff30;
@@ -488,18 +416,18 @@ footer p {
     margin: auto;
     font-size: 85px;
     font-weight: 800;
-    color: white;
+    color: var(--white);
 }
 
 .profile-avatar p {
     margin-top: 20px;
     letter-spacing: 3px;
     font-size: 12px;
-    color: #cbd5e1;
+    color: var(--text-soft);
 }
 
 .profile-info h1 {
-    font-size: 55px;
+    font-size: clamp(36px, 8vw, 55px);
     line-height: 1.2;
     margin: 20px 0;
 }
@@ -520,7 +448,7 @@ footer p {
 }
 
 .profile-info > p:not(.profile-major) {
-    color: #cbd5e1;
+    color: var(--text-soft);
     margin-bottom: 18px;
 }
 
@@ -538,9 +466,9 @@ footer p {
 
 .about-card {
     padding: 35px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
     transition: 0.3s;
 }
 
@@ -568,19 +496,20 @@ footer p {
     font-weight: 700;
 }
 
-/* =================================
-   JOURNAL HERO
-================================= */
+/* =========================================================
+   10. JOURNAL PAGE
+========================================================= */
 
 .journal-hero {
     background: var(--primary);
     padding: 100px 20px;
     text-align: center;
-    color: white;
+    color: var(--white);
 }
 
 .journal-hero h1 {
-    font-size: 65px;
+    font-size: clamp(36px, 8vw, 65px);
+    line-height: 1.2;
     margin: 15px 0;
 }
 
@@ -589,13 +518,9 @@ footer p {
 }
 
 .journal-hero > p:last-child {
-    color: #cbd5e1;
+    color: var(--text-soft);
     font-size: 17px;
 }
-
-/* =================================
-   JOURNAL GROUP
-================================= */
 
 .journal-group {
     margin-bottom: 80px;
@@ -608,7 +533,8 @@ footer p {
 }
 
 .journal-group-title h2 {
-    font-size: 30px;
+    font-size: clamp(24px, 4.5vw, 30px);
+    line-height: 1.3;
     color: var(--primary);
     margin: 12px 0 5px;
 }
@@ -624,25 +550,25 @@ footer p {
 }
 
 .journal-card {
-    background: white;
+    background: var(--white);
     padding: 35px;
     border-radius: 14px;
     position: relative;
     overflow: hidden;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border);
     transition: 0.3s;
 }
 
 .journal-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
 }
 
 .week-number {
     display: block;
     font-size: 55px;
     font-weight: 800;
-    color: #e2e8f0;
+    color: var(--border);
     line-height: 1;
     margin-bottom: 20px;
 }
@@ -650,6 +576,7 @@ footer p {
 .journal-card h3 {
     color: var(--primary);
     font-size: 23px;
+    line-height: 1.3;
     margin: 15px 0;
 }
 
@@ -664,15 +591,13 @@ footer p {
     font-style: italic;
     font-size: 12px;
     color: #94a3b8;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--border);
     padding-top: 12px;
 }
 
 .second-group {
     margin-top: 70px;
 }
-
-/* JOURNAL QUOTE */
 
 .journal-quote {
     background: #fff1f2;
@@ -682,7 +607,8 @@ footer p {
 
 .journal-quote h2 {
     color: var(--primary);
-    font-size: 32px;
+    font-size: clamp(24px, 5vw, 32px);
+    line-height: 1.3;
     margin-bottom: 15px;
 }
 
@@ -690,46 +616,333 @@ footer p {
     color: var(--gray);
 }
 
-/* =================================
-   RESPONSIVE PROFILE & JOURNAL
-================================= */
+/* =========================================================
+   11. FOOTER
+========================================================= */
+
+footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 55px 20px;
+}
+
+footer h2 {
+    font-size: 27px;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: var(--text-soft);
+    font-size: 14px;
+}
+
+.footer-line {
+    width: 70%;
+    max-width: 500px;
+    height: 1px;
+    background: #475569;
+    margin: 25px auto;
+}
+
+.copyright {
+    font-size: 12px;
+}
+
+/* =========================================================
+   12. RESPONSIVE: TABLET (<= 992px)
+========================================================= */
+
+@media (max-width: 992px) {
+
+    .navbar {
+        padding: 18px 25px;
+    }
+
+    .nav-links {
+        gap: 8px 20px;
+    }
+
+    .profile-container {
+        gap: 40px;
+    }
+
+    .profile-avatar img,
+    .avatar-circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    .infographic-card {
+        gap: 25px;
+    }
+
+    .podcast-info {
+        padding: 30px;
+    }
+
+    .document-card,
+    .about-card {
+        padding: 30px;
+    }
+}
+
+/* =========================================================
+   13. RESPONSIVE: MOBILE (<= 768px)
+========================================================= */
 
 @media (max-width: 768px) {
 
+    html {
+        scroll-padding-top: 20px;
+    }
+
+    /* Navbar: tidak sticky agar tidak menutup layar HP */
+    header {
+        position: static;
+    }
+
+    .navbar {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+        padding: 16px 20px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo span {
+        display: block;
+        font-size: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 6px 18px;
+    }
+
+    /* Hero */
+    .hero {
+        min-height: 420px;
+        padding: 60px 25px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    /* Section */
+    .section {
+        padding: 60px 20px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    /* Video / Podcast */
+    .podcast-card {
+        grid-template-columns: 1fr;
+    }
+
+    .video-container {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .podcast-info {
+        padding: 25px;
+    }
+
+    .podcast-info h3,
+    .infographic-content h3 {
+        font-size: 22px;
+    }
+
+    /* Infographic */
+    .infografis-section {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .infographic-card {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .infographic-content {
+        padding: 5px;
+    }
+
+    /* Documentation, About, Journal */
+    .document-grid,
+    .about-grid,
+    .journal-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .document-card {
+        padding: 25px;
+    }
+
+    .document-card:hover,
+    .about-card:hover,
+    .journal-card:hover {
+        transform: none;
+    }
+
+    /* Profile */
+    .profile-hero {
+        padding: 60px 25px;
+    }
+
     .profile-container {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 35px;
         text-align: center;
     }
 
+    .profile-avatar img,
     .avatar-circle {
         width: 200px;
         height: 200px;
         font-size: 65px;
     }
 
-    .profile-info h1 {
-        font-size: 42px;
+    .profile-info h3 {
+        font-size: 20px;
     }
 
-    .about-grid,
-    .journal-grid {
-        grid-template-columns: 1fr;
+    .about-card {
+        padding: 25px;
     }
 
+    /* Journal */
     .journal-hero {
-        padding: 75px 20px;
+        padding: 70px 20px;
     }
 
-    .journal-hero h1 {
-        font-size: 45px;
+    .journal-group {
+        margin-bottom: 55px;
     }
 
-    .journal-group-title h2 {
-        font-size: 25px;
+    .second-group {
+        margin-top: 50px;
+    }
+
+    .journal-group-title {
+        padding-left: 16px;
     }
 
     .journal-card {
         padding: 25px;
+    }
+
+    .journal-card h3 {
+        font-size: 20px;
+    }
+
+    .journal-card p {
+        text-align: left;
+    }
+
+    .week-number {
+        font-size: 45px;
+        margin-bottom: 12px;
+    }
+
+    .journal-quote {
+        padding: 50px 20px;
+    }
+
+    /* Footer */
+    footer {
+        padding: 45px 20px;
+    }
+
+    footer h2 {
+        font-size: 22px;
+    }
+
+    footer h2 span {
+        display: block;
+    }
+
+    .footer-line {
+        width: 85%;
+    }
+}
+
+/* =========================================================
+   14. RESPONSIVE: SMALL PHONE (<= 480px)
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 14px 15px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .section {
+        padding: 50px 16px;
+    }
+
+    .infografis-section {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* Tombol selebar layar agar mudah ditekan */
+    .btn,
+    .btn-document {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    .profile-hero {
+        padding: 50px 20px;
+    }
+
+    .profile-avatar img,
+    .avatar-circle {
+        width: 170px;
+        height: 170px;
+        font-size: 55px;
+        border-width: 5px;
+    }
+
+    .podcast-info,
+    .document-card,
+    .about-card,
+    .journal-card {
+        padding: 20px;
+    }
+
+    .journal-hero {
+        padding: 55px 16px;
+    }
+
+    .journal-hero > p:last-child,
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .subtitle,
+    .section-label {
+        font-size: 12px;
+        letter-spacing: 2px;
     }
 }
